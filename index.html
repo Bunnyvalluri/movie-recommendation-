@@ -13,33 +13,238 @@
 </head>
 <body>
 
-<!-- ──────── API SETUP SCREEN ──────── -->
-<div id="setupScreen" class="setup-screen">
-  <div class="setup-card">
-    <div class="setup-logo">🎬 CineWorld</div>
-    <h1>Welcome to CineWorld</h1>
-    <p>Discover <strong>500,000+ real movies & TV shows</strong> from every corner of the world. Explore deep trailers, full cast, streaming platforms, and upcoming releases in real-time.</p>
-    <div class="setup-steps">
-      <div class="step"><span class="step-num">1</span><span>Create a <strong>free account</strong> on the movie portal</span></div>
-      <div class="step"><span class="step-num">2</span><span>Verify your email → go to <strong>Settings → API → Request Key</strong></span></div>
-      <div class="step"><span class="step-num">3</span><span>Choose <strong>Developer</strong> → fill the form:<br/>
-        &nbsp;&nbsp;• <strong>Application Name:</strong> CineWorld<br/>
-        &nbsp;&nbsp;• <strong>Application URL:</strong> <code style="background:rgba(255,255,255,.1);padding:2px 6px;border-radius:4px;color:#10b981">http://localhost</code></span></div>
-      <div class="step"><span class="step-num">4</span><span>After submitting, copy your <strong>TMDB Access Key</strong>.</span></div>
-      <div class="step"><span class="step-num">5</span><span>(Optional) Use a <strong>YouTube API Key</strong> to fix trailer playback errors.</span></div>
-      <div class="step"><span class="step-num">6</span><span>Paste your keys below and click Launch 🚀</span></div>
+<!-- ──────── API SETUP SCREEN (NETFLIX LANDING STYLE) ──────── -->
+<div id="setupScreen" class="setup-screen" style="position:fixed;inset:0;z-index:9999;background:#000;overflow-y:auto;overflow-x:hidden;">
+  <!-- HERO SECTION -->
+  <div style="position:relative;width:100%;min-height:90vh;display:flex;flex-direction:column;align-items:center;">
+    <div style="position:absolute;inset:0;background:url('https://assets.nflxext.com/ffe/siteui/vlv3/a73c4363-1dcd-4719-b3b1-3725418fd91d/fe1147dd-78be-44aa-a0e5-2d2994305a13/IN-en-20231016-popsignuptwoweeks-perspective_alpha_website_large.jpg') center/cover;opacity:0.4;z-index:1;"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.8) 100%);z-index:1;"></div>
+    
+    <header style="width:100%;max-width:1920px;padding:24px 8%;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2;">
+      <div style="color:#e50914;font-size:2.5rem;font-weight:900;letter-spacing:1px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif">NETFLIX</div>
+      <div style="display:flex;gap:12px;align-items:center;">
+        <div style="position:relative;">
+          <select style="background:rgba(20,20,20,0.8);color:#fff;border:1px solid rgba(255,255,255,0.4);border-radius:4px;padding:6px 25px 6px 30px;font-size:0.9rem;outline:none;appearance:none;cursor:pointer;">
+            <option>English</option>
+            <option>हिन्दी</option>
+          </select>
+          <span style="position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:0.8rem;">⚲</span>
+          <span style="position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:0.6rem;">▼</span>
+        </div>
+        <button onclick="document.getElementById('setupScreen').style.display='none';document.getElementById('loginPage').style.display='flex'" style="background:#e50914;color:#fff;border:none;border-radius:4px;padding:7px 16px;font-weight:600;font-size:0.9rem;cursor:pointer;transition:background 0.2s">Sign In</button>
+      </div>
+    </header>
+
+    <main style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;text-align:center;padding:20px;max-width:950px;width:100%;margin-top:20px;">
+      <h1 style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:clamp(2.5rem, 4vw, 3.5rem);font-weight:900;color:#fff;margin-bottom:16px;line-height:1.2;">Unlimited movies, shows, and more</h1>
+      <h2 style="font-size:1.25rem;font-weight:500;color:#fff;margin-bottom:24px;">Starts at ₹149. Cancel at any time.</h2>
+      <p style="font-size:1rem;font-weight:400;color:#fff;margin-bottom:16px;line-height:1.5;">Ready to watch? Enter your email to create or restart your membership.</p>
+      
+      <div style="display:flex;width:100%;max-width:600px;gap:8px;flex-wrap:wrap;justify-content:center;">
+        <div style="flex:1;min-width:300px;position:relative;background:rgba(22,22,22,0.7);border:1px solid rgba(255,255,255,0.4);border-radius:4px;padding:8px 12px;backdrop-filter:blur(10px);text-align:left;">
+          <div style="position:absolute;top:6px;left:14px;font-size:0.75rem;color:rgba(255,255,255,0.7);font-weight:500;">Email address</div>
+          <input type="text" id="apiKeyInput" value="a267dba0e5471e56eb27ecd88f2300bc" autocomplete="off" style="width:100%;background:transparent;border:none;color:#fff;font-size:1rem;outline:none;margin-top:16px;padding-left:2px;"/>
+          <input type="hidden" id="ytApiKeyInput" value=""/>
+        </div>
+        <button onclick="launchApp()" style="background:#e50914;border:none;border-radius:4px;padding:12px 28px;color:#fff;font-size:1.3rem;font-weight:700;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:12px;transition:background 0.2s">Get Started <span style="font-size:1.4rem;">></span></button>
+      </div>
+      <div id="setupError" style="display:none;color:#e50914;text-align:left;width:100%;max-width:600px;margin-top:8px;font-weight:600;font-size:0.9rem;">Please enter a valid API key.</div>
+    </main>
+
+    <!-- Curve Divider -->
+    <div style="position:absolute;bottom:0;width:100%;height:100px;z-index:2;overflow:hidden;pointer-events:none;">
+       <div style="position:absolute;top:40px;left:-10%;width:120%;height:200px;border-radius:50% 50% 0 0 / 100px 100px 0 0;box-shadow: 0 -2px 15px rgba(229,9,20,0.5);background:#000;"></div>
     </div>
-    <div class="setup-tip">
-      💡 <strong>Access Key Tip:</strong> Use the developer portal to generate a free key for your project. Use <strong>http://localhost</strong> as the callback URL.
-    </div>
-    <div class="setup-input-wrap" style="flex-direction:column; gap:12px;">
-      <input type="text" id="apiKeyInput" placeholder="Paste TMDB Access Key here..." autocomplete="off"/>
-      <input type="text" id="ytApiKeyInput" placeholder="Paste YouTube API Key (Optional) - Fixing 301/153 errors" autocomplete="off" style="font-size:0.8rem; height:40px;"/>
-      <button id="launchBtn" onclick="launchApp()" style="height:50px; width:100%;">🚀 Launch Application</button>
-    </div>
-    <div id="setupError" class="setup-error" style="display:none">Invalid API key. Please check and try again.</div>
-    <p class="setup-note">Your key is stored only in your browser's localStorage. No data is sent anywhere else.</p>
   </div>
+
+  <div style="background:#000;width:100%;display:flex;flex-direction:column;align-items:center;">
+    <div style="width:100%;max-width:1200px;padding:40px 5%;display:flex;flex-direction:column;">
+      
+      <!-- TRENDING NOW -->
+      <h2 style="color:#fff;font-size:1.5rem;font-weight:700;margin-bottom:20px;">Trending Now</h2>
+      <div style="display:flex;gap:40px;overflow-x:auto;padding-bottom:30px;padding-left:10px;scrollbar-width:none;">
+        <div style="min-width:200px;position:relative;cursor:pointer;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+          <span style="position:absolute;bottom:-15px;left:-30px;font-size:8rem;font-weight:900;color:#000;-webkit-text-stroke: 4px #fff;line-height:1;letter-spacing:-6px;text-shadow:0 0 10px rgba(0,0,0,0.5);">1</span>
+          <img src="https://image.tmdb.org/t/p/w342/8cdWjvZQUExUUTzyp4v6PtBQA.jpg" style="width:170px;height:250px;object-fit:cover;border-radius:8px;margin-left:25px;box-shadow:0 4px 15px rgba(0,0,0,0.5);"/>
+        </div>
+        <div style="min-width:200px;position:relative;cursor:pointer;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+          <span style="position:absolute;bottom:-15px;left:-30px;font-size:8rem;font-weight:900;color:#000;-webkit-text-stroke: 4px #fff;line-height:1;letter-spacing:-6px;">2</span>
+          <img src="https://image.tmdb.org/t/p/w342/1E5baNhBBOUA1Y9kQ2nBcw4y7h2.jpg" style="width:170px;height:250px;object-fit:cover;border-radius:8px;margin-left:25px;box-shadow:0 4px 15px rgba(0,0,0,0.5);"/>
+        </div>
+        <div style="min-width:200px;position:relative;cursor:pointer;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+          <span style="position:absolute;bottom:-15px;left:-30px;font-size:8rem;font-weight:900;color:#000;-webkit-text-stroke: 4px #fff;line-height:1;letter-spacing:-6px;">3</span>
+          <img src="https://image.tmdb.org/t/p/w342/m0SbwFNCa9gWFsKJYGTKx5tlwex.jpg" style="width:170px;height:250px;object-fit:cover;border-radius:8px;margin-left:25px;box-shadow:0 4px 15px rgba(0,0,0,0.5);"/>
+        </div>
+        <div style="min-width:200px;position:relative;cursor:pointer;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+          <span style="position:absolute;bottom:-15px;left:-30px;font-size:8rem;font-weight:900;color:#000;-webkit-text-stroke: 4px #fff;line-height:1;letter-spacing:-6px;">4</span>
+          <img src="https://image.tmdb.org/t/p/w342/A4j8S6moJS2zNtRR8oWF08gRnL5.jpg" style="width:170px;height:250px;object-fit:cover;border-radius:8px;margin-left:25px;box-shadow:0 4px 15px rgba(0,0,0,0.5);"/>
+        </div>
+        <div style="min-width:200px;position:relative;cursor:pointer;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+          <span style="position:absolute;bottom:-15px;left:-30px;font-size:8rem;font-weight:900;color:#000;-webkit-text-stroke: 4px #fff;line-height:1;letter-spacing:-6px;">5</span>
+          <img src="https://image.tmdb.org/t/p/w342/qJ2tW6WMUDux911r6m7haRef0WH.jpg" style="width:170px;height:250px;object-fit:cover;border-radius:8px;margin-left:25px;box-shadow:0 4px 15px rgba(0,0,0,0.5);"/>
+        </div>
+      </div>
+
+      <!-- MORE REASONS TO JOIN -->
+      <h2 style="color:#fff;font-size:1.5rem;font-weight:700;margin-top:40px;margin-bottom:20px;">More reasons to join</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;">
+        <div style="background:linear-gradient(135deg, #1A1A2E, #141414);border-radius:16px;padding:24px;position:relative;min-height:220px;overflow:hidden;">
+          <h3 style="color:#fff;font-size:1.2rem;font-weight:700;margin-bottom:12px;">Enjoy on your TV</h3>
+          <p style="color:rgba(255,255,255,0.7);font-size:0.95rem;line-height:1.4;">Watch on smart TVs, PlayStation, Xbox, Chromecast, Apple TV, Blu-ray players and more.</p>
+          <div style="position:absolute;bottom:20px;right:20px;font-size:3rem;">📺</div>
+        </div>
+        <div style="background:linear-gradient(135deg, #2A1A24, #141414);border-radius:16px;padding:24px;position:relative;min-height:220px;overflow:hidden;">
+          <h3 style="color:#fff;font-size:1.2rem;font-weight:700;margin-bottom:12px;">Download your shows to watch offline</h3>
+          <p style="color:rgba(255,255,255,0.7);font-size:0.95rem;line-height:1.4;">Save your favourites easily and always have something to watch.</p>
+          <div style="position:absolute;bottom:20px;right:20px;font-size:3rem;">⬇️</div>
+        </div>
+        <div style="background:linear-gradient(135deg, #1A1A2E, #141414);border-radius:16px;padding:24px;position:relative;min-height:220px;overflow:hidden;">
+          <h3 style="color:#fff;font-size:1.2rem;font-weight:700;margin-bottom:12px;">Watch everywhere</h3>
+          <p style="color:rgba(255,255,255,0.7);font-size:0.95rem;line-height:1.4;">Stream unlimited movies and TV shows on your phone, tablet, laptop, and TV.</p>
+          <div style="position:absolute;bottom:20px;right:20px;font-size:3rem;">🔭</div>
+        </div>
+        <div style="background:linear-gradient(135deg, #2A1A24, #141414);border-radius:16px;padding:24px;position:relative;min-height:220px;overflow:hidden;">
+          <h3 style="color:#fff;font-size:1.2rem;font-weight:700;margin-bottom:12px;">Create profiles for kids</h3>
+          <p style="color:rgba(255,255,255,0.7);font-size:0.95rem;line-height:1.4;">Send kids on adventures with their favourite characters in a space made just for them — free with your membership.</p>
+          <div style="position:absolute;bottom:20px;right:20px;font-size:3rem;">👦</div>
+        </div>
+      </div>
+
+      <!-- FAQ SECTION -->
+      <h2 style="color:#fff;font-size:1.5rem;font-weight:700;margin-top:60px;margin-bottom:20px;">Frequently Asked Questions</h2>
+      <div style="display:flex;flex-direction:column;gap:8px;width:100%;text-align:left;">
+        <div class="faq-card">
+          <button style="width:100%;background:#2d2d2d;color:#fff;border:none;padding:24px;font-size:1.5rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='#414141'" onmouseout="this.style.background='#2d2d2d'" onclick="const p = this.nextElementSibling; const open = p.style.display==='block'; document.querySelectorAll('.faq-ans').forEach(a=>a.style.display='none'); document.querySelectorAll('.faq-icon').forEach(i=>i.style.transform='rotate(0deg)'); p.style.display=open?'none':'block'; this.querySelector('span').style.transform=open?'rotate(0deg)':'rotate(45deg)';">
+             What is Netflix? <span class="faq-icon" style="font-size:2rem;line-height:1;transition:transform 0.2s">+</span>
+          </button>
+          <div class="faq-ans" style="display:none;background:#2d2d2d;color:#fff;padding:24px;font-size:1.5rem;margin-top:2px;border-top:1px solid #000;line-height:1.4;">Netflix is a streaming service that offers a wide variety of award-winning TV shows, movies, anime, documentaries and more.</div>
+        </div>
+        <div class="faq-card">
+          <button style="width:100%;background:#2d2d2d;color:#fff;border:none;padding:24px;font-size:1.5rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='#414141'" onmouseout="this.style.background='#2d2d2d'" onclick="const p = this.nextElementSibling; const open = p.style.display==='block'; document.querySelectorAll('.faq-ans').forEach(a=>a.style.display='none'); document.querySelectorAll('.faq-icon').forEach(i=>i.style.transform='rotate(0deg)'); p.style.display=open?'none':'block'; this.querySelector('span').style.transform=open?'rotate(0deg)':'rotate(45deg)';">
+             How much does Netflix cost? <span class="faq-icon" style="font-size:2rem;line-height:1;transition:transform 0.2s">+</span>
+          </button>
+          <div class="faq-ans" style="display:none;background:#2d2d2d;color:#fff;padding:24px;font-size:1.5rem;margin-top:2px;border-top:1px solid #000;line-height:1.4;">Watch Netflix on your smartphone, tablet, Smart TV, laptop, or streaming device, all for one fixed monthly fee. Plans range from ₹149 to ₹649 a month.</div>
+        </div>
+        <div class="faq-card">
+          <button style="width:100%;background:#2d2d2d;color:#fff;border:none;padding:24px;font-size:1.5rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='#414141'" onmouseout="this.style.background='#2d2d2d'" onclick="const p = this.nextElementSibling; const open = p.style.display==='block'; document.querySelectorAll('.faq-ans').forEach(a=>a.style.display='none'); document.querySelectorAll('.faq-icon').forEach(i=>i.style.transform='rotate(0deg)'); p.style.display=open?'none':'block'; this.querySelector('span').style.transform=open?'rotate(0deg)':'rotate(45deg)';">
+             Where can I watch? <span class="faq-icon" style="font-size:2rem;line-height:1;transition:transform 0.2s">+</span>
+          </button>
+          <div class="faq-ans" style="display:none;background:#2d2d2d;color:#fff;padding:24px;font-size:1.5rem;margin-top:2px;border-top:1px solid #000;line-height:1.4;">Watch anywhere, anytime. Sign in with your Netflix account to watch instantly on the web at netflix.com from your personal computer.</div>
+        </div>
+        <div class="faq-card">
+          <button style="width:100%;background:#2d2d2d;color:#fff;border:none;padding:24px;font-size:1.5rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='#414141'" onmouseout="this.style.background='#2d2d2d'" onclick="const p = this.nextElementSibling; const open = p.style.display==='block'; document.querySelectorAll('.faq-ans').forEach(a=>a.style.display='none'); document.querySelectorAll('.faq-icon').forEach(i=>i.style.transform='rotate(0deg)'); p.style.display=open?'none':'block'; this.querySelector('span').style.transform=open?'rotate(0deg)':'rotate(45deg)';">
+             How do I cancel? <span class="faq-icon" style="font-size:2rem;line-height:1;transition:transform 0.2s">+</span>
+          </button>
+          <div class="faq-ans" style="display:none;background:#2d2d2d;color:#fff;padding:24px;font-size:1.5rem;margin-top:2px;border-top:1px solid #000;line-height:1.4;">Netflix is flexible. There are no annoying contracts and no commitments. You can easily cancel your account online in two clicks.</div>
+        </div>
+        <div class="faq-card">
+          <button style="width:100%;background:#2d2d2d;color:#fff;border:none;padding:24px;font-size:1.5rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='#414141'" onmouseout="this.style.background='#2d2d2d'" onclick="const p = this.nextElementSibling; const open = p.style.display==='block'; document.querySelectorAll('.faq-ans').forEach(a=>a.style.display='none'); document.querySelectorAll('.faq-icon').forEach(i=>i.style.transform='rotate(0deg)'); p.style.display=open?'none':'block'; this.querySelector('span').style.transform=open?'rotate(0deg)':'rotate(45deg)';">
+             What can I watch on Netflix? <span class="faq-icon" style="font-size:2rem;line-height:1;transition:transform 0.2s">+</span>
+          </button>
+          <div class="faq-ans" style="display:none;background:#2d2d2d;color:#fff;padding:24px;font-size:1.5rem;margin-top:2px;border-top:1px solid #000;line-height:1.4;">Netflix has an extensive library of feature films, documentaries, TV shows, anime, award-winning Netflix originals, and more.</div>
+        </div>
+        <div class="faq-card">
+          <button style="width:100%;background:#2d2d2d;color:#fff;border:none;padding:24px;font-size:1.5rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='#414141'" onmouseout="this.style.background='#2d2d2d'" onclick="const p = this.nextElementSibling; const open = p.style.display==='block'; document.querySelectorAll('.faq-ans').forEach(a=>a.style.display='none'); document.querySelectorAll('.faq-icon').forEach(i=>i.style.transform='rotate(0deg)'); p.style.display=open?'none':'block'; this.querySelector('span').style.transform=open?'rotate(0deg)':'rotate(45deg)';">
+             Is Netflix good for kids? <span class="faq-icon" style="font-size:2rem;line-height:1;transition:transform 0.2s">+</span>
+          </button>
+          <div class="faq-ans" style="display:none;background:#2d2d2d;color:#fff;padding:24px;font-size:1.5rem;margin-top:2px;border-top:1px solid #000;line-height:1.4;">The Netflix Kids experience is included in your membership to give parents control while kids enjoy family-friendly TV shows and films in their own space.</div>
+        </div>
+      </div>
+
+      <!-- BOTTOM CTA -->
+      <p style="font-size:1rem;font-weight:400;color:#fff;margin:40px 0 16px;text-align:center;">Ready to watch? Enter your email to create or restart your membership.</p>
+      <div style="display:flex;width:100%;max-width:600px;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 auto 60px;">
+        <div style="flex:1;min-width:300px;position:relative;background:rgba(22,22,22,0.7);border:1px solid rgba(255,255,255,0.4);border-radius:4px;padding:8px 12px;text-align:left;">
+          <div style="position:absolute;top:6px;left:14px;font-size:0.75rem;color:rgba(255,255,255,0.7);font-weight:500;">Email address</div>
+          <input type="text" id="apiKeyInput2" value="a267dba0e5471e56eb27ecd88f2300bc" autocomplete="off" style="width:100%;background:transparent;border:none;color:#fff;font-size:1rem;outline:none;margin-top:16px;padding-left:2px;"/>
+        </div>
+        <button onclick="document.getElementById('apiKeyInput').value=document.getElementById('apiKeyInput2').value;launchApp()" style="background:#e50914;border:none;border-radius:4px;padding:12px 28px;color:#fff;font-size:1.3rem;font-weight:700;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:12px;transition:background 0.2s">Get Started <span style="font-size:1.4rem;">></span></button>
+      </div>
+
+      <!-- FOOTER -->
+      <footer style="border-top:1px solid rgba(255,255,255,0.2);padding-top:30px;width:100%;text-align:left;color:rgba(255,255,255,0.6);font-size:0.9rem;">
+        <p style="margin-bottom:20px;">Questions? Call 000-800-919-1743 (Toll-Free)</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:30px;">
+          <a href="#" style="color:rgba(255,255,255,0.6);text-decoration:underline;">FAQ</a>
+          <a href="#" style="color:rgba(255,255,255,0.6);text-decoration:underline;">Help Centre</a>
+          <a href="#" style="color:rgba(255,255,255,0.6);text-decoration:underline;">Account</a>
+          <a href="#" style="color:rgba(255,255,255,0.6);text-decoration:underline;">Media Centre</a>
+          <a href="#" style="color:rgba(255,255,255,0.6);text-decoration:underline;">Investor Relations</a>
+          <a href="#" style="color:rgba(255,255,255,0.6);text-decoration:underline;">Jobs</a>
+          <a href="#" style="color:rgba(255,255,255,0.6);text-decoration:underline;">Terms of Use</a>
+          <a href="#" style="color:rgba(255,255,255,0.6);text-decoration:underline;">Privacy</a>
+          <a href="#" style="color:rgba(255,255,255,0.6);text-decoration:underline;">Cookie Preferences</a>
+          <a href="#" style="color:rgba(255,255,255,0.6);text-decoration:underline;">Corporate Information</a>
+          <a href="#" style="color:rgba(255,255,255,0.6);text-decoration:underline;">Contact Us</a>
+        </div>
+        <select style="background:rgba(20,20,20,0.8);color:#fff;border:1px solid rgba(255,255,255,0.4);border-radius:4px;padding:6px 25px 6px 30px;font-size:0.9rem;outline:none;appearance:none;margin-bottom:20px;cursor:pointer;"><option>English</option></select>
+        <p>Netflix India</p>
+      </footer>
+    </div>
+  </div>
+</div>
+
+<!-- ──────── LOGIN PAGE ──────── -->
+<div id="loginPage" style="display:none;position:fixed;inset:0;z-index:10000;background:url('https://assets.nflxext.com/ffe/siteui/vlv3/a73c4363-1dcd-4719-b3b1-3725418fd91d/fe1147dd-78be-44aa-a0e5-2d2994305a13/IN-en-20231016-popsignuptwoweeks-perspective_alpha_website_large.jpg') center/cover;overflow-y:auto;flex-direction:column;align-items:center;">
+   <div style="position:absolute;inset:0;background:linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0.8) 100%);z-index:1;"></div>
+   <div style="position:absolute;inset:0;background:rgba(0,0,0,0.5);z-index:1;"></div>
+   
+   <header style="width:100%;max-width:1920px;padding:24px 5%;position:relative;z-index:2;text-align:left;">
+      <div style="color:#e50914;font-size:2.5rem;font-weight:900;letter-spacing:1px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif">NETFLIX</div>
+   </header>
+
+   <div style="position:relative;z-index:2;background:rgba(0,0,0,0.7);padding:60px 68px 40px;border-radius:4px;width:100%;max-width:450px;min-height:550px;display:flex;flex-direction:column;margin-top:20px;">
+     <h1 style="color:#fff;font-size:2rem;font-weight:700;margin-bottom:8px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif">Enter your info to sign in</h1>
+     <p style="color:rgba(255,255,255,0.8);font-size:1rem;margin-bottom:28px;">Or get started with a new account.</p>
+     
+     <div style="position:relative;background:rgba(22,22,22,0.6);border:1px solid rgba(255,255,255,0.4);border-radius:4px;padding:8px 12px;margin-bottom:24px;text-align:left;">
+        <div style="position:absolute;top:6px;left:14px;font-size:0.75rem;color:rgba(255,255,255,0.7);font-weight:500;">Email or mobile number</div>
+        <input type="text" id="loginKeyInput" value="a267dba0e5471e56eb27ecd88f2300bc" autocomplete="off" style="width:100%;background:transparent;border:none;color:#fff;font-size:1rem;outline:none;margin-top:16px;padding-left:2px;"/>
+     </div>
+     
+     <button onclick="document.getElementById('apiKeyInput').value=document.getElementById('loginKeyInput').value;launchApp()" style="background:#e50914;border:none;border-radius:4px;padding:14px;color:#fff;font-size:1rem;font-weight:700;cursor:pointer;width:100%;transition:background 0.2s;margin-bottom:20px;">Continue</button>
+     
+     <p style="color:rgba(255,255,255,0.8);font-size:0.9rem;text-align:center;cursor:pointer;">Get Help <span style="font-size:0.75rem;">▼</span></p>
+     
+     <p style="color:rgba(255,255,255,0.5);font-size:0.8rem;margin-top:60px;line-height:1.4;">This page is protected by Google reCAPTCHA to ensure you're not a bot.</p>
+   </div>
+   
+   <footer style="position:relative;z-index:2;margin-top:90px;width:100%;background:rgba(0,0,0,0.75);padding:30px 5%;border-top:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.6);font-size:0.85rem;">
+     <div style="max-width:1000px;margin:0 auto;">
+       <p style="margin-bottom:20px;">Questions? Call 000-800-919-1743 (Toll-Free)</p>
+       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:30px;">
+         <a href="#" style="color:rgba(255,255,255,0.6);text-decoration:none;">FAQ</a>
+         <a href="#" style="color:rgba(255,255,255,0.6);text-decoration:none;">Help Centre</a>
+         <a href="#" style="color:rgba(255,255,255,0.6);text-decoration:none;">Terms of Use</a>
+         <a href="#" style="color:rgba(255,255,255,0.6);text-decoration:none;">Privacy</a>
+         <a href="#" style="color:rgba(255,255,255,0.6);text-decoration:none;">Cookie Preferences</a>
+         <a href="#" style="color:rgba(255,255,255,0.6);text-decoration:none;">Corporate Information</a>
+       </div>
+       <select style="background:#000;color:#fff;border:1px solid rgba(255,255,255,0.4);border-radius:4px;padding:6px 25px 6px 30px;font-size:0.8rem;outline:none;appearance:none;cursor:pointer;"><option>English</option></select>
+     </div>
+   </footer>
+</div>
+
+<!-- ──────── PROFILE SCREEN (WHO'S WATCHING) ──────── -->
+<div id="profileScreen" style="display:none;position:fixed;inset:0;z-index:9000;background:#141414;flex-direction:column;align-items:center;justify-content:center;color:#fff;">
+  <h1 style="font-size:3.5rem;font-weight:400;margin-bottom:2rem;text-align:center;">Who's watching?</h1>
+  <div style="display:flex;gap:3vw;justify-content:center;flex-wrap:wrap;">
+    <!-- Profile 1 -->
+    <div class="ns-profile" onclick="selectProfile('Viewer 1')" style="display:flex;flex-direction:column;align-items:center;cursor:pointer;opacity:0.6;transition:all 0.2s;">
+      <div style="width:10vw;height:10vw;min-width:84px;min-height:84px;max-width:200px;max-height:200px;background:#E50914;border-radius:4px;overflow:hidden;border:3px solid transparent;transition:border 0.2s;" onmouseover="this.style.borderColor='white';this.parentElement.style.opacity='1'" onmouseout="this.style.borderColor='transparent';this.parentElement.style.opacity='0.6'">
+        <img src="https://wallpapers.com/images/hd/netflix-profile-pictures-1000-x-1000-qo9h82134t9nv0j0.jpg" style="width:100%;height:100%;object-fit:cover;"/>
+      </div>
+      <span style="margin-top:10px;font-size:1.3rem;color:grey;transition:color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='grey'">Viewer 1</span>
+    </div>
+    <!-- Profile 2 -->
+    <div class="ns-profile" onclick="selectProfile('Kids')" style="display:flex;flex-direction:column;align-items:center;cursor:pointer;opacity:0.6;transition:all 0.2s;">
+      <div style="width:10vw;height:10vw;min-width:84px;min-height:84px;max-width:200px;max-height:200px;background:#333;border-radius:4px;overflow:hidden;border:3px solid transparent;transition:border 0.2s;" onmouseover="this.style.borderColor='white';this.parentElement.style.opacity='1'" onmouseout="this.style.borderColor='transparent';this.parentElement.style.opacity='0.6'">
+        <img src="https://wallpapers.com/images/hd/netflix-profile-pictures-5yup5hd2i60x7ew3.jpg" style="width:100%;height:100%;object-fit:cover;"/>
+      </div>
+      <span style="margin-top:10px;font-size:1.3rem;color:grey;transition:color 0.2s;" onmouseover="this.style.color='white'" onmouseout="this.style.color='grey'">Kids</span>
+    </div>
+  </div>
+  <button style="margin-top:4rem;border:1px solid grey;background:transparent;color:grey;padding:10px 30px;font-size:1.2rem;cursor:pointer;letter-spacing:2px;text-transform:uppercase;transition:all 0.2s;" onmouseover="this.style.color='white';this.style.border='1px solid white'" onmouseout="this.style.color='grey';this.style.border='1px solid grey'">Manage Profiles</button>
 </div>
 
 <!-- ──────── MAIN APP ──────── -->
@@ -48,22 +253,22 @@
   <!-- NAVBAR -->
   <nav class="navbar" id="navbar">
     <div class="nav-left">
-      <div class="nav-brand" onclick="scrollToTop()">🎬 CineWorld</div>
+      <div class="nav-brand" onclick="scrollToTop()" style="color:#e50914;font-size:1.8rem;font-weight:900;letter-spacing:1px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif">NETFLIX</div>
       <ul class="nav-links">
-        <li><a href="#" onclick="loadSection('trending')">Trending</a></li>
-        <li><a href="#" onclick="loadSection('tv_trending')">Web Series</a></li>
-        <li><a href="#" onclick="loadSection('now_playing')">Now Playing</a></li>
-        <li><a href="#" onclick="loadSection('upcoming')">Upcoming</a></li>
-        <li><a href="#" onclick="loadSection('top_rated')">Top Rated</a></li>
+        <li><a href="#" onclick="loadSection('trending')">Home</a></li>
+        <li><a href="#" onclick="loadSection('tv_trending')">TV Shows</a></li>
+        <li><a href="#" onclick="loadSection('now_playing')">Movies</a></li>
+        <li><a href="#" onclick="loadSection('upcoming')">New & Popular</a></li>
+        <li><a href="#" onclick="renderMyList()">My List</a></li>
       </ul>
     </div>
     <div class="nav-right">
-      <div class="live-indicator"><span class="live-dot"></span> LIVE DATA</div>
       <div id="resultsCount" style="font-size: 0.75rem; color: var(--text3); font-weight: 600; background: rgba(255,255,255,0.05); padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); display: none;">900k+ Movies</div>
       <div class="search-bar">
         <span class="search-icon">🔍</span>
-        <input type="text" id="globalSearch" placeholder="Search millions of movies..." autocomplete="off"/>
-        <div id="searchResults" class="search-dropdown"></div>
+        <input type="text" id="searchInput" placeholder="Titles, people, genres" autocomplete="off"/>
+        <!-- Replacing dropdown with Fullscreen Overlay logic that is injected by JS. Left an anchor here just in case -->
+        <div id="searchDropdown" class="search-dropdown" style="display:none;"></div>
       </div>
       <div id="recentSearches" class="recent-searches">
         <span class="rs-label">Recent:</span>
@@ -72,9 +277,17 @@
       <select id="langFilter" class="nav-sel" onchange="onLangChange()">
         <option value="">🌍 All Languages</option>
       </select>
-      <button class="logout-btn" onclick="logout()" title="Change API key">⚙️</button>
+      <div class="profile-avatar" onclick="logout()" title="Change API key" style="width:32px;height:32px;background:#e50914;border-radius:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.2rem;overflow:hidden">        <img src="https://wallpapers.com/images/hd/netflix-profile-pictures-1000-x-1000-qo9h82134t9nv0j0.jpg" alt="User" style="width:36px;height:36px;border-radius:4px;cursor:pointer;object-fit:cover;"/>
+        <button class="logout-btn" onclick="logout()" title="Logout" style="border-radius:4px;border:none;background:transparent;color:#fff;font-size:1.2rem;cursor:pointer;">⏏</button>
+      </div>
     </div>
   </nav>
+
+  <!-- SEARCH FULLSCREEN OVERLAY -->
+  <div id="searchOverlay" style="display:none;position:fixed;top:68px;left:0;right:0;bottom:0;background:rgba(20,20,20,0.95);z-index:900;overflow-y:auto;padding:40px 4%;">
+     <h2 style="font-family:'Helvetica Neue', Arial, sans-serif;font-size:1.5rem;font-weight:700;color:#808080;margin-bottom:20px;">Explore related to: <span id="searchOverlayQuery" style="color:#fff;"></span></h2>
+     <div id="searchOverlayResults" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));gap:10px;"></div>
+  </div>
 
   <!-- HERO BANNER -->
   <section class="hero-banner" id="heroBanner">
@@ -86,119 +299,146 @@
 
   <!-- GENRE FILTER PILLS -->
   <div class="genre-bar" id="genreBar">
-    <div style="padding: 10px 32px 0; color: var(--text2); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">
-      🌍 Available in All Global & Regional Languages (Hindi, Telugu, Tamil, Kannada, Malayalam, Korean, etc.)
-    </div>
     <div class="genre-bar-inner" id="genreInner"></div>
+  </div>
+
+  <!-- ══ CINEMATCH: COLLABORATIVE FILTERING ROW ══ -->
+  <div id="cinematchSection" class="row-section cinematch-section" style="display:none">
+    <div class="cinematch-header">
+      <div class="cinematch-title-wrap">
+        <span class="cm-ai-badge">🧠 AI</span>
+        <h2>For You — CineMatch</h2>
+        <span id="cinematchStats" class="cm-stats"></span>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="cm-action-btn" onclick="CineMatch.showProfile()">🧬 My Taste DNA</button>
+      </div>
+    </div>
+    <!-- Onboarding: shown when no signals yet -->
+    <div id="cinematchOnboarding" class="cm-onboarding" style="display:none">
+      <div class="cm-onboard-icon">🧠</div>
+      <div class="cm-onboard-text">
+        <strong>Train Your CineMatch AI</strong>
+        <p>Open movies, watch trailers, tap 👍 Like. CineMatch uses <em>Collaborative Filtering</em> — the exact algorithm Netflix, Spotify &amp; YouTube use.</p>
+      </div>
+      <div class="cm-onboard-steps">
+        <div class="cm-step"><span>1</span>Open any movie</div>
+        <div class="cm-step"><span>2</span>Watch trailers</div>
+        <div class="cm-step"><span>3</span>Get AI picks</div>
+      </div>
+    </div>
+    <!-- CF Recommendations -->
+    <div id="cinematchCards" class="row-cards" style="display:none"></div>
   </div>
 
   <!-- CONTENT ROWS -->
   <main class="main-content" id="mainContent">
-
-    <div class="row-section" id="trendingRow">
-      <div class="row-header"><h2>🔥 Trending Today</h2><button onclick="loadSection('trending')">See All →</button></div>
-      <div class="row-cards" id="trendingCards"></div>
+  
+    <!-- BANNER NOTIFICATIONS (As per screenshot) -->
+    <div style="width:100%;margin-bottom:30px;display:flex;flex-direction:column;gap:10px;padding:0 4%;">
+      <div style="background:#1a1c1a;border-left:4px solid #cc0000;padding:12px 16px;display:flex;flex-direction:column;gap:6px;border-radius:2px;">
+        <div style="color:#cc0000;font-weight:700;font-size:0.95rem;text-transform:uppercase;">News and Updates</div>
+        <div style="color:#2dd546;font-size:0.85rem;line-height:1.4;cursor:pointer;">Our server is back running and all movies & series are available to play on your device in high resolution! 🚀 For daily updates, connect with our telegram community 📱</div>
+      </div>
+      <div style="display:flex;justify-content:center;align-items:center;">
+        <div style="color:#ccc;font-size:0.85rem;text-align:center;padding:10px;">Join Our Telegram Channel Here <a href="#" style="background:#2AABEE;color:#fff;padding:6px 16px;border-radius:20px;text-decoration:none;margin-left:12px;font-weight:700;font-size:0.85rem;display:inline-flex;align-items:center;gap:6px;">✈ TELEGRAM</a></div>
+      </div>
     </div>
 
-    <div class="row-section" id="nowPlayingRow">
-      <div class="row-header"><h2>🎬 Now In Cinemas</h2><button onclick="loadSection('now_playing')">See All →</button></div>
-      <div class="row-cards" id="nowPlayingCards"></div>
+    <!-- EXACT NETFLIX ROWS -->
+    <div class="row-section" id="sportsRow">
+      <div class="row-header"><h2>Sports & Fitness</h2><button onclick="seeAll('discover/movie?with_genres=99&with_keywords=6075')">See All →</button></div>
+      <div class="row-cards" id="sportsCards"></div>
     </div>
 
-    <div class="row-section" id="freeRow">
-      <div class="row-header"><h2>🆓 Free to Watch</h2><button onclick="loadSection('free')">See All →</button></div>
-      <div class="row-cards" id="freeCards"></div>
+    <div class="row-section" id="onlyOnNetflixRow">
+      <div class="row-header"><h2>Only on Netflix</h2><button onclick="loadSection('trending')">See All →</button></div>
+      <div class="row-cards" id="onlyOnNetflixCards"></div>
     </div>
 
-    <div class="row-section" id="tvTrendingRow">
-      <div class="row-header"><h2>📺 Trending Web Series</h2><button onclick="loadSection('tv_trending')">See All →</button></div>
-      <div class="row-cards" id="tvTrendingCards"></div>
-    </div>
-
-    <div class="row-section" id="tvPopularRow">
-      <div class="row-header"><h2>🔥 Popular TV Shows</h2><button onclick="loadSection('tv_popular')">See All →</button></div>
-      <div class="row-cards" id="tvPopularCards"></div>
-    </div>
-
-    <div class="row-section" id="upcomingRow">
-      <div class="row-header"><h2>📅 Upcoming & Teasers</h2><button onclick="loadSection('upcoming')">See All →</button></div>
-      <div class="row-cards" id="upcomingCards"></div>
-    </div>
-
-    <div class="row-section" id="topRatedRow">
-      <div class="row-header"><h2>⭐ Top Rated All Time</h2><button onclick="loadSection('top_rated')">See All →</button></div>
-      <div class="row-cards" id="topRatedCards"></div>
-    </div>
-
-    <div class="row-section" id="bollywoodRow">
-      <div class="row-header"><h2>🎭 Bollywood (Hindi)</h2><button onclick="seeAll('discover/movie?with_original_language=hi')">See All →</button></div>
-      <div class="row-cards" id="bollywoodCards"></div>
-    </div>
-
-    <div class="row-section" id="tollywoodRow">
-      <div class="row-header"><h2>🌟 Tollywood (Telugu)</h2><button onclick="seeAll('discover/movie?with_original_language=te')">See All →</button></div>
-      <div class="row-cards" id="tollywoodCards"></div>
-    </div>
-
-    <div class="row-section" id="kollywoodRow">
-      <div class="row-header"><h2>🔥 Kollywood (Tamil)</h2><button onclick="seeAll('discover/movie?with_original_language=ta')">See All →</button></div>
-      <div class="row-cards" id="kollywoodCards"></div>
-    </div>
-
-    <div class="row-section" id="mollywoodRow">
-      <div class="row-header"><h2>💜 Mollywood (Malayalam)</h2><button onclick="seeAll('discover/movie?with_original_language=ml')">See All →</button></div>
-      <div class="row-cards" id="mollywoodCards"></div>
-    </div>
-
-    <div class="row-section" id="sandalwoodRow">
-      <div class="row-header"><h2>⭐ Sandalwood (Kannada)</h2><button onclick="seeAll('discover/movie?with_original_language=kn')">See All →</button></div>
-      <div class="row-cards" id="sandalwoodCards"></div>
-    </div>
-
-    <div class="row-section" id="koreanRow">
-      <div class="row-header"><h2>🌸 Korean Cinema (Movies)</h2><button onclick="seeAll('discover/movie?with_original_language=ko')">See All →</button></div>
-      <div class="row-cards" id="koreanCards"></div>
-    </div>
-
-    <div class="row-section" id="kdramaRow">
-      <div class="row-header"><h2>🎭 Popular K-Dramas (TV)</h2><button onclick="seeAll('discover/tv?with_original_language=ko&sort_by=popularity.desc')">See All →</button></div>
-      <div class="row-cards" id="kdramaCards"></div>
-    </div>
-
-    <div class="row-section" id="japaneseRow">
-      <div class="row-header"><h2>🗾 Japanese Cinema</h2><button onclick="seeAll('discover/movie?with_original_language=ja')">See All →</button></div>
-      <div class="row-cards" id="japaneseCards"></div>
-    </div>
-
-    <div class="row-section" id="frenchRow">
-      <div class="row-header"><h2>🗼 French Cinema</h2><button onclick="seeAll('discover/movie?with_original_language=fr')">See All →</button></div>
-      <div class="row-cards" id="frenchCards"></div>
-    </div>
-
-    <div class="row-section" id="spanishRow">
-      <div class="row-header"><h2>🌮 Spanish Cinema</h2><button onclick="seeAll('discover/movie?with_original_language=es')">See All →</button></div>
-      <div class="row-cards" id="spanishCards"></div>
-    </div>
-
-    <!-- GENRE SPECIFIC ROWS (Showing 500k+ Database depth) -->
-    <div class="row-section" id="actionRow">
-      <div class="row-header"><h2>💥 Explosive Action</h2><button onclick="seeAll('discover/movie?with_genres=28')">See All →</button></div>
-      <div class="row-cards" id="actionCards"></div>
+    <div class="row-section" id="continueWatchingRow">
+      <div class="row-header"><h2>Continue Watching for You</h2><button onclick="loadSection('now_playing')">See All →</button></div>
+      <div class="row-cards" id="continueWatchingCards"></div>
     </div>
 
     <div class="row-section" id="comedyRow">
-      <div class="row-header"><h2>😂 Pure Comedy</h2><button onclick="seeAll('discover/movie?with_genres=35')">See All →</button></div>
+      <div class="row-header"><h2>Stand-Up Comedy</h2><button onclick="seeAll('discover/movie?with_genres=35')">See All →</button></div>
       <div class="row-cards" id="comedyCards"></div>
     </div>
 
+    <div class="row-section" id="adventureRow">
+      <div class="row-header"><h2>Blockbuster Visually striking US Adventure Movies</h2><button onclick="seeAll('discover/movie?with_genres=12&with_origin_country=US')">See All →</button></div>
+      <div class="row-cards" id="adventureCards"></div>
+    </div>
+
+    <div class="row-section" id="crimeRow">
+      <div class="row-header"><h2>Crime Action & Adventure</h2><button onclick="seeAll('discover/movie?with_genres=80,28')">See All →</button></div>
+      <div class="row-cards" id="crimeCards"></div>
+    </div>
+
+    <div class="row-section" id="top10MoviesRow" style="margin:40px 0;">
+      <div class="row-header"><h2>Top 10 Movies in Netflix Today</h2><button onclick="seeAll('trending/movie/day')">See All →</button></div>
+      <div class="row-cards" id="top10MoviesCards" style="padding-left:10px;"></div>
+    </div>
+
+    <div class="row-section" id="japaneseFamilyRow">
+      <div class="row-header"><h2>Japanese Family Time Series</h2><button onclick="seeAll('discover/tv?with_genres=10751&with_origin_country=JP')">See All →</button></div>
+      <div class="row-cards" id="japaneseFamilyCards"></div>
+    </div>
+
+    <div class="row-section" id="usTvRow">
+      <div class="row-header"><h2>US TV Shows</h2><button onclick="seeAll('discover/tv?with_origin_country=US')">See All →</button></div>
+      <div class="row-cards" id="usTvCards"></div>
+    </div>
+
+    <div class="row-section" id="top10TvRow" style="margin:40px 0;">
+      <div class="row-header"><h2>Top 10 Series in Netflix Today</h2><button onclick="seeAll('trending/tv/day')">See All →</button></div>
+      <div class="row-cards" id="top10TvCards" style="padding-left:10px;"></div>
+    </div>
+
+    <div class="row-section" id="acclaimedTvRow">
+      <div class="row-header"><h2>Critically Acclaimed TV Shows</h2><button onclick="seeAll('discover/tv?sort_by=vote_average.desc&vote_count.gte=1000')">See All →</button></div>
+      <div class="row-cards" id="acclaimedTvCards"></div>
+    </div>
+
+    <div class="row-section" id="weThinkRow">
+      <div class="row-header"><h2>We Think You'll Love These</h2><button onclick="seeAll('discover/movie?sort_by=popularity.desc')">See All →</button></div>
+      <div class="row-cards" id="weThinkCards"></div>
+    </div>
+
+    <div class="row-section" id="needForSpeedRow">
+      <div class="row-header"><h2>Need for Speed</h2><button onclick="seeAll('discover/movie?with_keywords=233')">See All →</button></div>
+      <div class="row-cards" id="needForSpeedCards"></div>
+    </div>
+
+    <div class="row-section" id="thrillerRow">
+      <div class="row-header"><h2>Thriller Movies</h2><button onclick="seeAll('discover/movie?with_genres=53')">See All →</button></div>
+      <div class="row-cards" id="thrillerCards"></div>
+    </div>
+
     <div class="row-section" id="scifiRow">
-      <div class="row-header"><h2>🚀 Sci-Fi & Future</h2><button onclick="seeAll('discover/movie?with_genres=878')">See All →</button></div>
+      <div class="row-header"><h2>Sci-Fi, Super Powered Sci-Fi, Fantasy & More</h2><button onclick="seeAll('discover/movie?with_genres=878,14')">See All →</button></div>
       <div class="row-cards" id="scifiCards"></div>
     </div>
 
-    <div class="row-section" id="horrorRow">
-      <div class="row-header"><h2>👻 Spine-Chilling Horror</h2><button onclick="seeAll('discover/movie?with_genres=27')">See All →</button></div>
-      <div class="row-cards" id="horrorCards"></div>
+    <div class="row-section" id="tvScifiRow">
+      <div class="row-header"><h2>TV Sci-Fi & Fantasy</h2><button onclick="seeAll('discover/tv?with_genres=10765')">See All →</button></div>
+      <div class="row-cards" id="tvScifiCards"></div>
+    </div>
+
+    <div class="row-section" id="nextWatchRow">
+      <div class="row-header"><h2>Your Next Watch</h2><button onclick="seeAll('trending/movie/week')">See All →</button></div>
+      <div class="row-cards" id="nextWatchCards"></div>
+    </div>
+
+    <div class="row-section" id="animeRow">
+      <div class="row-header"><h2>Anime Dubbed in English</h2><button onclick="seeAll('discover/tv?with_genres=16&with_original_language=ja')">See All →</button></div>
+      <div class="row-cards" id="animeCards"></div>
+    </div>
+
+    <div class="row-section" id="romanticRow">
+      <div class="row-header"><h2>Romantic Movies</h2><button onclick="seeAll('discover/movie?with_genres=10749')">See All →</button></div>
+      <div class="row-cards" id="romanticCards"></div>
     </div>
 
     <!-- SEE ALL GRID VIEW -->
@@ -253,5 +493,6 @@
 
 <script src="app.js"></script>
 <script src="script.js"></script>
+<script src="cinematch.js"></script>
 </body>
 </html>
